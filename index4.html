@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Professional portfolio website built with HTML5 and CSS3.">
+
+    <title>Ayman | Web Developer Portfolio</title>
+
+    <style>
+
+        /* =========================
+           RESET
+        ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: min(1100px, 90%);
+            margin: auto;
+        }
+
+
+        /* =========================
+           HEADER / NAVBAR
+        ========================= */
+
+        header {
+            background-color: #111827;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            min-height: 70px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #60a5fa;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            padding: 8px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a:focus {
+            color: #60a5fa;
+        }
+
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(
+                135deg,
+                #eff6ff,
+                #f8fafc
+            );
+        }
+
+        .hero-content {
+            max-width: 700px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            color: #111827;
+            margin-bottom: 10px;
+        }
+
+        .hero-content h2 {
+            font-size: clamp(1.4rem, 3vw, 2rem);
+            color: #2563eb;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 30px;
+            max-width: 650px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: #2563eb;
+            color: white;
+            border-radius: 6px;
+            font-weight: bold;
+            margin-right: 10px;
+            transition: 0.3s;
+        }
+
+        .btn:hover,
+        .btn:focus {
+            background-color: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: #2563eb;
+            border: 2px solid #2563eb;
+        }
+
+        .btn-outline:hover {
+            background-color: #2563eb;
+            color: white;
+        }
+
+
+        /* =========================
+           GENERAL SECTIONS
+        ========================= */
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 32px;
+            color: #111827;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #666;
+        }
+
+
+        /* =========================
+           ABOUT
+        ========================= */
+
+        .about {
+            background-color: white;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-image {
+            min-height: 350px;
+            background-color: #dbeafe;
+            border-radius: 15px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-size: 70px;
+        }
+
+        .about-text h3 {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .about-text p {
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+
+        /* =========================
+           SKILLS
+        ========================= */
+
+        .skills {
+            background-color: #f8f9fa;
+        }
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .skill {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px #ddd;
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .skill-bar {
+            height: 10px;
+            background-color: #e5e7eb;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background-color: #2563eb;
+        }
+
+        .html {
+            width: 90%;
+        }
+
+        .css {
+            width: 85%;
+        }
+
+        .javascript {
+            width: 70%;
+        }
+
+        .python {
+            width: 75%;
+        }
+
+
+        /* =========================
+           SERVICES
+        ========================= */
+
+        .services {
+            background-color: white;
+        }
+
+        .services-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .service-card {
+            text-align: center;
+            padding: 35px 25px;
+            border-radius: 10px;
+            background-color: #f8fafc;
+            border: 1px solid #e5e7eb;
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px #ddd;
+        }
+
+        .service-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .service-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .service-card p {
+            color: #666;
+        }
+
+
+        /* =========================
+           PROJECTS
+        ========================= */
+
+        .projects {
+            background-color: #f8f9fa;
+        }
+
+        .projects-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .project-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px #ddd;
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .project-image {
+            height: 200px;
+            background-color: #dbeafe;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-size: 25px;
+            color: #2563eb;
+        }
+
+        .project-content {
+            padding: 25px;
+        }
+
+        .project-content h3 {
+            margin-bottom: 10px;
+        }
+
+        .project-content p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .project-link {
+            color: #2563eb;
+            font-weight: bold;
+        }
+
+
+        /* =========================
+           CONTACT
+        ========================= */
+
+        .contact {
+            background-color: #111827;
+            color: white;
+        }
+
+        .contact .section-title h2 {
+            color: white;
+        }
+
+        .contact .section-title p {
+            color: #d1d5db;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 15px;
+        }
+
+        .contact-info p {
+            margin-bottom: 15px;
+            color: #d1d5db;
+        }
+
+        .contact-info div {
+            margin-bottom: 10px;
+        }
+
+        .contact-form {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #333;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-family: inherit;
+        }
+
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .contact-form button {
+            border: none;
+            cursor: pointer;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            background-color: #0b1120;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+
+        /* =========================
+           ACCESSIBILITY
+        ========================= */
+
+        :focus-visible {
+            outline: 3px solid #60a5fa;
+            outline-offset: 3px;
+        }
+
+
+        /* =========================
+           TABLET
+        ========================= */
+
+        @media (max-width: 900px) {
+
+            .services-container,
+            .projects-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-content,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                min-height: 280px;
+            }
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                flex-direction: column;
+                gap: 10px;
+                padding: 15px 0;
+            }
+
+            .nav-links {
+                gap: 8px;
+                flex-wrap: wrap;
+                justify-content: center;
+                font-size: 14px;
+            }
+
+            .hero {
+                min-height: 75vh;
+                text-align: center;
+            }
+
+            .hero-content p {
+                font-size: 16px;
+            }
+
+            .btn {
+                margin-bottom: 10px;
+            }
+
+            .skills-container,
+            .services-container,
+            .projects-container {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+
+            .section-title {
+                margin-bottom: 35px;
+            }
+
+            .contact-form {
+                padding: 20px;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+    <!-- =========================
+         HEADER
+    ========================= -->
+
+    <header>
+
+        <nav class="navbar container" aria-label="Main navigation">
+
+            <a href="#" class="logo">
+                Ayman<span>.</span>
+            </a>
+
+            <ul class="nav-links">
+
+                <li>
+                    <a href="#home">Home</a>
+                </li>
+
+                <li>
+                    <a href="#about">About</a>
+                </li>
+
+                <li>
+                    <a href="#skills">Skills</a>
+                </li>
+
+                <li>
+                    <a href="#services">Services</a>
+                </li>
+
+                <li>
+                    <a href="#projects">Projects</a>
+                </li>
+
+                <li>
+                    <a href="#contact">Contact</a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <!-- =========================
+             HOME
+        ========================= -->
+
+        <section id="home" class="hero">
+
+            <div class="hero-content container">
+
+                <h1>Hi, I'm Ayman</h1>
+
+                <h2>Computer Science Student & Web Developer</h2>
+
+                <p>
+                    I create clean, responsive and user-friendly
+                    websites using modern HTML5 and CSS3.
+                    I enjoy turning ideas into beautiful web experiences.
+                </p>
+
+                <a href="#projects" class="btn">
+                    View My Work
+                </a>
+
+                <a href="#contact" class="btn btn-outline">
+                    Contact Me
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             ABOUT
+        ========================= -->
+
+        <section id="about" class="about">
+
+            <div class="container">
+
+                <div class="section-title">
+
+                    <h2>About Me</h2>
+
+                    <p>
+                        Get to know more about me
+                    </p>
+
+                </div>
+
+
+                <div class="about-content">
+
+                    <div class="about-image"
+                         role="img"
+                         aria-label="Profile placeholder">
+                        👩‍💻
+                    </div>
+
+
+                    <div class="about-text">
+
+                        <h3>Passionate About Web Development</h3>
+
+                        <p>
+                            I am a Computer Science student interested
+                            in web development and software development.
+                        </p>
+
+                        <p>
+                            I have been learning HTML, CSS, Python,
+                            C#, SQL and other technologies while
+                            working on different academic and
+                            personal projects.
+                        </p>
+
+                        <p>
+                            My goal is to continue improving my skills
+                            and create websites that are useful,
+                            accessible and easy to use.
+                        </p>
+
+                        <a href="#contact" class="btn">
+                            Let's Connect
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             SKILLS
+        ========================= -->
+
+        <section id="skills" class="skills">
+
+            <div class="container">
+
+                <div class="section-title">
+
+                    <h2>My Skills</h2>
+
+                    <p>
+                        Technologies and tools I work with
+                    </p>
+
+                </div>
+
+
+                <div class="skills-container">
+
+                    <div class="skill">
+
+                        <div class="skill-header">
+                            <span>HTML5</span>
+                            <span>90%</span>
+                        </div>
+
+                        <div class="skill-bar">
+                            <div class="skill-progress html"></div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="skill">
+
+                        <div class="skill-header">
+                            <span>CSS3</span>
+                            <span>85%</span>
+                        </div>
+
+                        <div class="skill-bar">
+                            <div class="skill-progress css"></div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="skill">
+
+                        <div class="skill-header">
+                            <span>JavaScript</span>
+                            <span>70%</span>
+                        </div>
+
+                        <div class="skill-bar">
+                            <div class="skill-progress javascript"></div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="skill">
+
+                        <div class="skill-header">
+                            <span>Python</span>
+                            <span>75%</span>
+                        </div>
+
+                        <div class="skill-bar">
+                            <div class="skill-progress python"></div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             SERVICES
+        ========================= -->
+
+        <section id="services" class="services">
+
+            <div class="container">
+
+                <div class="section-title">
+
+                    <h2>What I Do</h2>
+
+                    <p>
+                        Services I can provide
+                    </p>
+
+                </div>
+
+
+                <div class="services-container">
+
+                    <article class="service-card">
+
+                        <div class="service-icon"
+                             aria-hidden="true">
+                            💻
+                        </div>
+
+                        <h3>Web Development</h3>
+
+                        <p>
+                            Building responsive websites using
+                            clean and structured HTML and CSS.
+                        </p>
+
+                    </article>
+
+
+                    <article class="service-card">
+
+                        <div class="service-icon"
+                             aria-hidden="true">
+                            🎨
+                        </div>
+
+                        <h3>UI Design</h3>
+
+                        <p>
+                            Creating simple, modern and
+                            user-friendly interfaces.
+                        </p>
+
+                    </article>
+
+
+                    <article class="service-card">
+
+                        <div class="service-icon"
+                             aria-hidden="true">
+                            📱
+                        </div>
+
+                        <h3>Responsive Design</h3>
+
+                        <p>
+                            Designing websites that work
+                            across mobile, tablet and desktop.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             PROJECTS
+        ========================= -->
+
+        <section id="projects" class="projects">
+
+            <div class="container">
+
+                <div class="section-title">
+
+                    <h2>My Projects</h2>
+
+                    <p>
+                        Some of my recent work
+                    </p>
+
+                </div>
+
+
+                <div class="projects-container">
+
+                    <article class="project-card">
+
+                        <div class="project-image"
+                             role="img"
+                             aria-label="Portfolio project preview">
+                            Portfolio
+                        </div>
+
+                        <div class="project-content">
+
+                            <h3>Personal Portfolio</h3>
+
+                            <p>
+                                A responsive portfolio website
+                                built using HTML5 and CSS3.
+                            </p>
+
+                            <a href="#"
+                               class="project-link">
+                                View Project →
+                            </a>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="project-card">
+
+                        <div class="project-image"
+                             role="img"
+                             aria-label="Blog project preview">
+                            Blog
+                        </div>
+
+                        <div class="project-content">
+
+                            <h3>Blog Website</h3>
+
+                            <p>
+                                A modern blog interface with
+                                categories and article cards.
+                            </p>
+
+                            <a href="#"
+                               class="project-link">
+                                View Project →
+                            </a>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="project-card">
+
+                        <div class="project-image"
+                             role="img"
+                             aria-label="E-commerce project preview">
+                            E-Commerce
+                        </div>
+
+                        <div class="project-content">
+
+                            <h3>E-Commerce UI</h3>
+
+                            <p>
+                                A responsive shopping interface
+                                with product cards and categories.
+                            </p>
+
+                            <a href="#"
+                               class="project-link">
+                                View Project →
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             CONTACT
+        ========================= -->
+
+        <section id="contact" class="contact">
+
+            <div class="container">
+
+                <div class="section-title">
+
+                    <h2>Contact Me</h2>
+
+                    <p>
+                        Let's discuss your next project
+                    </p>
+
+                </div>
+
+
+                <div class="contact-container">
+
+                    <div class="contact-info">
+
+                        <h3>Get In Touch</h3>
+
+                        <p>
+                            Feel free to contact me if you have
+                            a project, question or opportunity.
+                        </p>
+
+                        <div>
+                            📧 Email: aymantahir336@gmail.com
+                        </div>
+
+                        <div>
+                            📍 Location: Pakistan
+                        </div>
+
+                    </div>
+
+
+                    <form class="contact-form">
+
+                        <div class="form-group">
+
+                            <label for="name">
+                                Your Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="name"
+                                name="name"
+                                placeholder="Enter your name"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="email">
+                                Your Email
+                            </label>
+
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="Enter your email"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="message">
+                                Your Message
+                            </label>
+
+                            <textarea
+                                id="message"
+                                name="message"
+                                placeholder="Write your message"
+                                required
+                            ></textarea>
+
+                        </div>
+
+
+                        <button type="submit"
+                                class="btn">
+                            Send Message
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         FOOTER
+    ========================= -->
+
+    <footer>
+
+        <p>
+            &copy; 2026 Ayman. All Rights Reserved.
+        </p>
+
+    </footer>
+
+</body>
+
+</html>
